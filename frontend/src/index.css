@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Botanical Dark Theme */
+    --background: 148 30% 5%;
+    --foreground: 120 15% 92%;
+
+    --card: 148 25% 8%;
+    --card-foreground: 120 15% 92%;
+
+    --popover: 148 25% 8%;
+    --popover-foreground: 120 15% 92%;
+
+    /* Lime accent — live biological activity */
+    --primary: 82 75% 55%;
+    --primary-foreground: 148 30% 5%;
+
+    --secondary: 148 20% 12%;
+    --secondary-foreground: 120 10% 75%;
+
+    --muted: 148 18% 10%;
+    --muted-foreground: 120 8% 55%;
+
+    --accent: 82 75% 55%;
+    --accent-foreground: 148 30% 5%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 148 15% 15%;
+    --input: 148 15% 12%;
+    --ring: 82 75% 55%;
+
+    --radius: 1rem;
+
+    /* Glass system */
+    --glass-bg: hsla(148, 25%, 12%, 0.65);
+    --glass-border: hsla(120, 20%, 100%, 0.08);
+    --glass-shine: hsla(120, 20%, 100%, 0.05);
+
+    /* Lime glow */
+    --lime: 82 75% 55%;
+    --lime-glow: hsla(82, 75%, 55%, 0.25);
+    --lime-subtle: hsla(82, 75%, 55%, 0.1);
+
+    /* Semantic colors */
+    --warning: 43 90% 60%;
+    --warning-subtle: hsla(43, 90%, 60%, 0.12);
+    --danger: 0 65% 55%;
+    --danger-subtle: hsla(0, 65%, 55%, 0.12);
+    --info: 200 75% 55%;
+    --info-subtle: hsla(200, 75%, 55%, 0.12);
+
+    /* Sidebar (required by shadcn) */
+    --sidebar-background: 148 30% 5%;
+    --sidebar-foreground: 120 15% 92%;
+    --sidebar-primary: 82 75% 55%;
+    --sidebar-primary-foreground: 148 30% 5%;
+    --sidebar-accent: 148 20% 12%;
+    --sidebar-accent-foreground: 120 15% 92%;
+    --sidebar-border: 148 15% 15%;
+    --sidebar-ring: 82 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inconsolata', monospace;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* Glass card base */
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  .glass-card-bright {
+    background: hsla(148, 20%, 16%, 0.75);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(24px) saturate(200%);
+    -webkit-backdrop-filter: blur(24px) saturate(200%);
+  }
+
+  /* Live pulse on lime accent */
+  .pulse-lime {
+    animation: pulse-lime 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-lime {
+    0%, 100% {
+      box-shadow: 0 0 0 0 var(--lime-glow);
+      opacity: 1;
+    }
+    50% {
+      box-shadow: 0 0 0 6px transparent;
+      opacity: 0.8;
+    }
+  }
+
+  .glow-lime {
+    box-shadow: 0 0 16px var(--lime-glow), 0 0 32px hsla(82, 75%, 55%, 0.1);
+  }
+
+  .glow-lime-text {
+    text-shadow: 0 0 20px hsla(82, 75%, 55%, 0.6);
+  }
+
+  /* Botanical BG */
+  .botanical-bg {
+    background-image: url('./assets/botanical-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  .botanical-overlay {
+    background: linear-gradient(
+      160deg,
+      hsla(148, 35%, 4%, 0.82) 0%,
+      hsla(148, 30%, 6%, 0.78) 40%,
+      hsla(148, 25%, 5%, 0.90) 100%
+    );
+  }
+
+  /* Bottom nav glass */
+  .bottom-nav {
+    background: hsla(148, 30%, 6%, 0.92);
+    border-top: 1px solid var(--glass-border);
+    backdrop-filter: blur(30px) saturate(200%);
+    -webkit-backdrop-filter: blur(30px) saturate(200%);
+  }
+
+  /* Input field */
+  .field-input {
+    background: hsla(148, 20%, 10%, 0.8);
+    border: 1px solid var(--glass-border);
+    color: hsl(var(--foreground));
+    border-radius: 0.875rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .field-input:focus {
+    outline: none;
+    border-color: hsl(var(--lime));
+    box-shadow: 0 0 0 3px var(--lime-subtle);
+  }
+
+  .field-input::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* Metric chip */
+  .metric-chip {
+    background: hsla(148, 20%, 12%, 0.8);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+  }
+
+  /* Scrollbar hide for mobile */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* iOS safe area */
+  .ios-safe-bottom {
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+
+  /* Screen fade in */
+  .screen-fade {
+    animation: screenFade 0.35s ease-out;
+  }
+
+  @keyframes screenFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
